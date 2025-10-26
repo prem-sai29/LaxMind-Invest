@@ -1,0 +1,32 @@
+{
+  "agent_config": {
+    "name": "CustomerServiceAgent",
+    "version": "1.0.0",
+    "log_level": "INFO",
+    "max_call_history": 1000,
+    "default_confidence_threshold": 0.5
+  },
+  "knowledge_base": {
+    "hours": "Our business hours are Monday-Friday 9AM-5PM EST.",
+    "contact": "You can reach us at support@company.com or call 1-800-SUPPORT.",
+    "shipping": "Standard shipping takes 3-5 business days. Express shipping is available for an additional fee.",
+    "returns": "You can return items within 30 days of purchase for a full refund. Items must be in original condition.",
+    "payment": "We accept all major credit cards, PayPal, Apple Pay, Google Pay, and bank transfers.",
+    "warranty": "All products come with a 1-year manufacturer warranty. Extended warranties are available.",
+    "account": "You can manage your account online at our website or through our mobile app.",
+    "status": "You can check your order status online using your order number.",
+    "cancel": "Orders can be cancelled within 2 hours of placement. Contact us immediately for assistance."
+  },
+  "task_handlers": {
+    "question_answering": {
+      "enabled": true,
+      "confidence_threshold": 0.3,
+      "keywords": ["?", "how", "what", "when", "where", "why", "can i", "do you"]
+    }
+  },
+  "escalation_rules": {
+    "low_confidence_threshold": 0.3,
+    "priority_keywords": ["urgent", "emergency", "complaint", "angry", "frustrated"],
+    "escalation_message": "Let me connect you with a human agent who can better assist you."
+  }
+}
